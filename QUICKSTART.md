@@ -16,11 +16,13 @@ npm run dev
 ## 📖 What You'll See
 
 ### Home Page (/)
+
 - Sales Dashboard landing page
 - Feature highlights
 - Button to access dashboard
 
 ### Dashboard Page (/dashboard)
+
 - Year selector buttons (2024, 2023, 2022)
 - 4 metrics cards:
   - Total Sales (blue)
@@ -38,7 +40,7 @@ npm run dev
 
 1. **Change Year**: Click on 2023 or 2022 to see different data
 2. **Switch Charts**: Click Bar → Line → Pie to change visualization
-3. **Filter Data**: 
+3. **Filter Data**:
    - Enter "5000" in the filter input
    - Click "Filter"
    - Chart shows only months with ≥5000 sales
@@ -47,6 +49,7 @@ npm run dev
 ## 📊 Mock Data
 
 Each year has 12 months with:
+
 - Sales units: 2800-8200
 - Revenue: $35,000-$102,000
 
@@ -55,15 +58,18 @@ Growth pattern: 2022 → 2023 → 2024 (increasing)
 ## 🛠️ Project Files
 
 ### Key Components
+
 - `src/components/atoms/` - Basic UI elements
 - `src/components/molecules/` - Combined components
 - `src/components/organisms/` - Complex features
 
 ### Pages
+
 - `src/app/page.tsx` - Home page
 - `src/app/dashboard/page.tsx` - Dashboard page
 
 ### Data
+
 - `src/data/mockSalesData.ts` - Mock sales data
 
 ## 🔧 Build & Deploy

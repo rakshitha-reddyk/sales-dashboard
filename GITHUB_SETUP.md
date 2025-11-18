@@ -34,6 +34,7 @@ Replace `YOUR_USERNAME` with your actual GitHub username.
 ### 4. Optional: Add to GitHub Topics
 
 On your repository page, add these topics:
+
 - `nextjs`
 - `typescript`
 - `tailwindcss`
