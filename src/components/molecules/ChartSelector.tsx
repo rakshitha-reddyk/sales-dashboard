@@ -9,6 +9,12 @@ interface ChartSelectorProps {
   onChartChange: (type: ChartType) => void;
 }
 
+const chartIcons: Record<ChartType, string> = {
+  bar: "📊",
+  line: "📈",
+  pie: "🥧",
+};
+
 export const ChartSelector: React.FC<ChartSelectorProps> = ({
   currentChart,
   onChartChange,
@@ -16,16 +22,16 @@ export const ChartSelector: React.FC<ChartSelectorProps> = ({
   const chartTypes: ChartType[] = ["bar", "line", "pie"];
 
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-3">
       {chartTypes.map((type) => (
         <Button
           key={type}
           variant={currentChart === type ? "primary" : "secondary"}
-          size="sm"
+          size="md"
           onClick={() => onChartChange(type)}
-          className="capitalize"
+          className="capitalize font-semibold"
         >
-          {type}
+          {chartIcons[type]} {type}
         </Button>
       ))}
     </div>

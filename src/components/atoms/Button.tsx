@@ -13,16 +13,20 @@ export const Button: React.FC<ButtonProps> = ({
   children,
   ...props
 }) => {
-  const baseStyles = "font-semibold transition-colors duration-200 rounded-lg";
+  const baseStyles =
+    "font-semibold transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2";
 
   const variantStyles = {
-    primary: "bg-blue-600 text-white hover:bg-blue-700",
-    secondary: "bg-gray-300 text-gray-900 hover:bg-gray-400",
-    outline: "border-2 border-blue-600 text-blue-600 hover:bg-blue-50",
+    primary:
+      "bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/50 focus:ring-blue-400 active:scale-95",
+    secondary:
+      "bg-gray-700 text-white hover:bg-gray-600 hover:shadow-md focus:ring-gray-400 active:scale-95",
+    outline:
+      "border-2 border-blue-400 text-blue-200 hover:bg-blue-500/20 hover:border-blue-300 focus:ring-blue-400 active:scale-95",
   };
 
   const sizeStyles = {
-    sm: "px-3 py-1 text-sm",
+    sm: "px-3 py-1.5 text-sm",
     md: "px-4 py-2 text-base",
     lg: "px-6 py-3 text-lg",
   };

@@ -49,11 +49,22 @@ export const SalesChart: React.FC<SalesChartProps> = ({
             data={data}
             margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
           >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="month" />
-            <YAxis />
-            <Tooltip />
-            <Legend />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke="rgba(255, 255, 255, 0.2)"
+            />
+            <XAxis dataKey="month" tick={{ fill: "#f0f4f8", fontSize: 12 }} />
+            <YAxis tick={{ fill: "#f0f4f8", fontSize: 12 }} />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "rgba(15, 23, 42, 0.95)",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
+                borderRadius: "8px",
+              }}
+              labelStyle={{ color: "#f0f4f8" }}
+              itemStyle={{ color: "#f0f4f8" }}
+            />
+            <Legend wrapperStyle={{ paddingTop: "20px" }} />
             <Bar dataKey="sales" fill="#3B82F6" name="Sales Units" />
             <Bar dataKey="revenue" fill="#10B981" name="Revenue ($)" />
           </BarChart>
@@ -64,11 +75,22 @@ export const SalesChart: React.FC<SalesChartProps> = ({
             data={data}
             margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
           >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="month" />
-            <YAxis />
-            <Tooltip />
-            <Legend />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke="rgba(255, 255, 255, 0.2)"
+            />
+            <XAxis dataKey="month" tick={{ fill: "#f0f4f8", fontSize: 12 }} />
+            <YAxis tick={{ fill: "#f0f4f8", fontSize: 12 }} />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "rgba(15, 23, 42, 0.95)",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
+                borderRadius: "8px",
+              }}
+              labelStyle={{ color: "#f0f4f8" }}
+              itemStyle={{ color: "#f0f4f8" }}
+            />
+            <Legend wrapperStyle={{ paddingTop: "20px" }} />
             <Line
               type="monotone"
               dataKey="sales"
@@ -93,7 +115,7 @@ export const SalesChart: React.FC<SalesChartProps> = ({
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={(props: any) => `${props.month}: ${props.value}`}
+              label={({ month, sales }) => `${month}: $${sales}`}
               outerRadius={100}
               fill="#8884d8"
               dataKey="sales"
@@ -105,7 +127,17 @@ export const SalesChart: React.FC<SalesChartProps> = ({
                 />
               ))}
             </Pie>
-            <Tooltip />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "rgba(15, 23, 42, 0.95)",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
+                borderRadius: "8px",
+              }}
+              labelStyle={{ color: "#f0f4f8" }}
+              itemStyle={{ color: "#f0f4f8" }}
+              formatter={(value: any) => `$${value}`}
+              labelFormatter={(label: any) => `${label}`}
+            />
           </PieChart>
         )}
       </ResponsiveContainer>

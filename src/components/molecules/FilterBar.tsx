@@ -38,22 +38,33 @@ export const FilterBar: React.FC<FilterBarProps> = ({
     onReset();
   };
 
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleFilter();
+    }
+  };
+
   return (
-    <div className="flex flex-col md:flex-row gap-4 items-end">
-      <Input
-        label="Sales Threshold"
-        type="number"
-        value={threshold}
-        onChange={(e) => setThreshold(e.target.value)}
-        placeholder="Enter minimum sales value"
-        error={error}
-      />
-      <Button onClick={handleFilter} variant="primary" size="md">
-        Filter
-      </Button>
-      <Button onClick={handleReset} variant="outline" size="md">
-        Reset
-      </Button>
+    <div className="flex flex-col md:flex-row gap-6 items-end w-full">
+      <div className="flex-1 min-w-72">
+        <Input
+          label="Sales Threshold"
+          type="number"
+          value={threshold}
+          onChange={(e) => setThreshold(e.target.value)}
+          onKeyPress={handleKeyPress}
+          placeholder="Enter minimum sales value"
+          error={error}
+        />
+      </div>
+      <div className="flex gap-4">
+        <Button onClick={handleFilter} variant="primary" size="md">
+          🔍 Filter
+        </Button>
+        <Button onClick={handleReset} variant="secondary" size="md">
+          ⟲ Reset
+        </Button>
+      </div>
     </div>
   );
 };

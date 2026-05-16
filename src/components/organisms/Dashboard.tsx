@@ -27,7 +27,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, year }) => {
     const totalSales = filteredData.reduce((sum, item) => sum + item.sales, 0);
     const totalRevenue = filteredData.reduce(
       (sum, item) => sum + item.revenue,
-      0
+      0,
     );
     const avgSales = Math.round(totalSales / filteredData.length);
     const avgRevenue = Math.round(totalRevenue / filteredData.length);
@@ -41,44 +41,36 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, year }) => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">
-          Sales Dashboard {year}
-        </h1>
-        <p className="text-gray-600">Track and analyze sales performance</p>
-      </div>
-
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100">
+        <Card className="bg-linear-to-br from-blue-500/20 to-blue-600/20 border border-blue-400/30 hover:border-blue-400/60 transition-all duration-300 group">
           <div className="text-center">
-            <p className="text-sm text-gray-600 mb-2">Total Sales</p>
-            <p className="text-2xl font-bold text-blue-600">
+            <p className="text-sm text-blue-200 mb-2">📊 Total Sales</p>
+            <p className="text-3xl font-bold text-blue-300 group-hover:text-blue-200 transition-colors">
               {stats.totalSales}
             </p>
           </div>
         </Card>
-        <Card className="bg-gradient-to-br from-green-50 to-green-100">
+        <Card className="bg-linear-to-br from-green-500/20 to-green-600/20 border border-green-400/30 hover:border-green-400/60 transition-all duration-300 group">
           <div className="text-center">
-            <p className="text-sm text-gray-600 mb-2">Total Revenue</p>
-            <p className="text-2xl font-bold text-green-600">
+            <p className="text-sm text-green-200 mb-2">💰 Total Revenue</p>
+            <p className="text-3xl font-bold text-green-300 group-hover:text-green-200 transition-colors">
               ${stats.totalRevenue.toLocaleString()}
             </p>
           </div>
         </Card>
-        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100">
+        <Card className="bg-linear-to-br from-yellow-500/20 to-yellow-600/20 border border-yellow-400/30 hover:border-yellow-400/60 transition-all duration-300 group">
           <div className="text-center">
-            <p className="text-sm text-gray-600 mb-2">Avg Sales</p>
-            <p className="text-2xl font-bold text-yellow-600">
+            <p className="text-sm text-yellow-200 mb-2">📈 Avg Sales</p>
+            <p className="text-3xl font-bold text-yellow-300 group-hover:text-yellow-200 transition-colors">
               {stats.avgSales}
             </p>
           </div>
         </Card>
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100">
+        <Card className="bg-linear-to-br from-purple-500/20 to-purple-600/20 border border-purple-400/30 hover:border-purple-400/60 transition-all duration-300 group">
           <div className="text-center">
-            <p className="text-sm text-gray-600 mb-2">Avg Revenue</p>
-            <p className="text-2xl font-bold text-purple-600">
+            <p className="text-sm text-purple-200 mb-2">💎 Avg Revenue</p>
+            <p className="text-3xl font-bold text-purple-300 group-hover:text-purple-200 transition-colors">
               ${stats.avgRevenue.toLocaleString()}
             </p>
           </div>
@@ -86,11 +78,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, year }) => {
       </div>
 
       {/* Controls */}
-      <Card>
+      <Card className="bg-white/5 backdrop-blur-xl border border-white/10">
         <div className="space-y-4">
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-3">
-              Filters
+            <h3 className="text-lg font-semibold text-white mb-3">
+              🎯 Filter Sales Data
             </h3>
             <FilterBar onFilterChange={setThreshold} onReset={handleReset} />
           </div>
@@ -98,9 +90,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, year }) => {
       </Card>
 
       {/* Chart Type Selector */}
-      <Card>
+      <Card className="bg-white/5 backdrop-blur-xl border border-white/10">
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-gray-900">Chart Type</h3>
+          <h3 className="text-lg font-semibold text-white">📊 Chart Type</h3>
           <ChartSelector
             currentChart={chartType}
             onChartChange={setChartType}
@@ -109,19 +101,22 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, year }) => {
       </Card>
 
       {/* Chart */}
-      <SalesChart
-        data={filteredData}
-        chartType={chartType}
-        title={`${year} Sales Analytics ${
-          threshold ? `(Threshold: ${threshold})` : ""
-        }`}
-      />
+      <Card className="bg-white/5 backdrop-blur-xl border border-white/10 p-6">
+        <SalesChart
+          data={filteredData}
+          chartType={chartType}
+          title={`${year} Sales Analytics ${
+            threshold ? `(Threshold: ${threshold})` : ""
+          }`}
+        />
+      </Card>
 
       {/* Data Info */}
       {filteredData.length === 0 && (
-        <Card className="bg-yellow-50 border-2 border-yellow-200">
-          <p className="text-yellow-800">
-            No data matches your filter criteria.
+        <Card className="bg-orange-500/20 border-2 border-orange-400/60">
+          <p className="text-orange-200 text-center font-semibold">
+            ⚠️ No data matches your filter criteria. Try adjusting your
+            threshold.
           </p>
         </Card>
       )}
