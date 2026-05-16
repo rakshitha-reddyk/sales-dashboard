@@ -115,7 +115,9 @@ export const SalesChart: React.FC<SalesChartProps> = ({
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={({ month, sales }) => `${month}: $${sales}`}
+              label={({ payload }: any) =>
+                `${payload.month}: $${payload.sales}`
+              }
               outerRadius={100}
               fill="#8884d8"
               dataKey="sales"
